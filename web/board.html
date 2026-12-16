@@ -1,0 +1,25 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Warm Intro board</title>
+<link rel="stylesheet" href="/static/fonts.css"><script src="/static/art.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-columns:390px 1fr;background:#0c2f9e;color:#f9f1e2;font:400 18px/1.4 Hanken,system-ui,sans-serif;overflow:hidden}
+aside{padding:32px 0 24px 40px;min-width:0}h1{font:900 92px/.82 Londrina,Impact,sans-serif;margin:0 0 16px}p{margin:0}#n{font:400 30px/1.1 Patrick,cursive;margin:2px 0 16px}
+#q img{display:block;width:230px;height:230px;border-radius:24px}#q p{max-width:260px;margin-top:12px}#q b{font-weight:700;overflow-wrap:anywhere}#k{letter-spacing:.08em}#q.small{display:flex;gap:16px;align-items:center;font-size:15px}#q.small img{width:112px;height:112px;border-radius:16px}#q.small p{margin:0}
+#t{list-style:none;padding:0;margin:14px 0 0;font-size:19px}#t li{display:flex;justify-content:space-between;padding:6px 0;border-top:1.8px solid #f9f1e244}#t b{font-variant-numeric:tabular-nums}
+#w div{background:#f9f1e2;color:#202026;border-radius:22px 22px 22px 5px;padding:12px 17px;margin-top:12px;font-size:16px;line-height:1.35}
+svg{width:100%;height:100vh}.man path,.man circle{fill:none;stroke:#f9f1e2;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.man .body,.man .head{fill:#0c2f9e}.man .dot{fill:#f9f1e2;stroke:none}.man .ink{fill:#f9f1e2}.man .badge{fill:#0c2f9e}.man .met{fill:#ff7d3b}
+text{font:700 21px Hanken,system-ui;fill:#f9f1e2;text-anchor:middle}.l{stroke:#f9f1e2;stroke-opacity:.14;stroke-width:1.5}.f{stroke:#ff7d3b;stroke-width:5;stroke-linecap:round}</style>
+<aside><h1>Warm<br>Intro</h1><p id="r"></p><p id="n"></p><div id="q"><img id="i" alt="QR code to check in"><p>Scan to check in, or go to <b id="u"></b> and enter <b id="k"></b></p></div><ol id="t"></ol><div id="w"></div></aside><svg id="s" viewBox="0 0 1000 800" role="img" aria-label="People taking part and the introductions made"></svg><script>
+const $=i=>document.getElementById(i),S=$('s'),NS='http://www.w3.org/2000/svg';let old='',seen='';
+const mk=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;S.append(e);return e};
+async function go(){let d;try{d=await(await fetch('/api/board')).json()}catch(e){return}
+ try{const c=(await(await fetch('/api/code')).json()).code;if(c!=seen){seen=c;$('i').src='/qr.svg?origin='+encodeURIComponent(location.origin)+'&t='+c;$('k').textContent=c;$('u').textContent=location.host}}catch(e){}
+ $('q').hidden=d.state=='ended';$('q').className=d.state=='lobby'?'':'small';$('q').style.display=d.state=='ended'?'none':'';
+ const left=d.round_left;delete d.round_left;$('r').textContent=d.state=='live'?`Round ${d.round}`+(left>0?`, next match in ${Math.ceil(left/60)} min`:''):d.state=='ended'?'Thanks for coming':'';
+ const k=JSON.stringify(d);if(k==old)return;old=k;S.replaceChildren();const c=d.people.length,z=c<9?.62:c<17?.46:.34,
+ P=d.people.map((_,i)=>{const a=i/c*2*Math.PI-Math.PI/2;return c==1?[500,430]:[500+375*Math.cos(a),410+275*Math.sin(a)]});
+ $('n').textContent=d.state=='lobby'?`${c} ${c==1?'person is':'people are'} here`:d.state=='matching'?(d.chat_total?`${d.chats} of ${d.chat_total} agent conversations finished`:`${d.compared} of ${d.total} pairs scanned`):`${d.links.length} ${d.links.length==1?'introduction':'introductions'} made`;
+ $('t').replaceChildren(...d.top.slice(0,4).map(([n,p])=>{const l=document.createElement('li'),s=document.createElement('span'),b=document.createElement('b');s.textContent=n;b.textContent=p;l.append(s,b);return l}));
+ let q=0;for(let i=0;i<c;i++)for(let j=i+1;j<c;j++)if(q++<d.compared)mk('line',{class:'l',x1:P[i][0],y1:P[i][1],x2:P[j][0],y2:P[j][1]});
+ const on=new Set;d.links.forEach(l=>{const[a,b]=l.pair;on.add(a).add(b);mk('line',{class:'f',x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1]})});
+ $('w').replaceChildren(...d.links.slice(-1).map(l=>{const e=document.createElement('div');e.textContent=`${d.people[l.pair[0]]} and ${d.people[l.pair[1]]}, ${l.rarity}: ${l.why}`;return e}));
+ P.forEach((p,i)=>{const g=mk('g',{class:'man'});g.innerHTML=Art.person(p[0],p[1]+92*z,{h:6,met:on.has(i),s:z,r:on.has(i)?'wave':'hip',l:i%2?'hip':'down'});mk('text',{x:p[0],y:p[1]+92*z+27},d.people[i])})}
+setInterval(go,1000);go()</script></html>

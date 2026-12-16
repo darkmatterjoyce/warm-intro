@@ -1,0 +1,8 @@
+[
+ {"name": "Asha", "stuck_on": "My ESP32 keeps dropping its Bluetooth controller connection", "made": "An ESP32 that waters my basil and sends guilt-trip texts", "look": "Green jumper", "look2": "Frog sticker on my laptop"},
+ {"name": "Ben", "stuck_on": "Nobody understands my demo because it is all terminal output", "made": "A rover driven by a game controller, including a fix for Bluetooth reconnects", "look": "Yellow beanie", "look2": "Huge headphones round my neck"},
+ {"name": "Chloe", "stuck_on": "Getting reliable text out of my nan's handwritten recipes", "made": "A site that turns live Tube delays into music", "look": "Red scarf", "look2": ""},
+ {"name": "Dev", "stuck_on": "I need real users for my handwriting tool", "made": "Text recognition tuned for messy cursive handwriting", "look": "Star Wars hoodie", "look2": ""},
+ {"name": "Ella", "stuck_on": "Choosing a name for my app", "made": "A React to-do app", "look": "Silver backpack", "look2": ""},
+ {"name": "Farid", "stuck_on": "Making my chess bot lose in a believable way", "made": "A chess engine that makes human-looking mistakes", "look": "Striped shirt", "look2": ""}
+]
